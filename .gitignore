@@ -1,0 +1,49 @@
+# --- Dataset & model artifacts (large, regenerable) ------------------------
+data/
+!data/.gitkeep
+models/*.pt
+models/*.pth
+models/*.onnx
+!models/.gitkeep
+outputs/*.png
+outputs/*.jpg
+!outputs/.gitkeep
+
+# --- Kaggle credentials (never commit) --------------------------------------
+kaggle.json
+.config/kaggle/
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+*.so
+
+# --- Virtual environments ----------------------------------------------------
+venv/
+.venv/
+env/
+ENV/
+
+# --- IDE / OS -------------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Jupyter --------------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- MLflow ---------------------------------------------------------------------
+mlruns/
+mlflow.db
+
+# --- Logs / misc ----------------------------------------------------------------
+*.log
+.pytest_cache/
+.mypy_cache/

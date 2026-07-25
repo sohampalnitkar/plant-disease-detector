@@ -1,0 +1,23 @@
+# Dockerfile.api — FastAPI inference service
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# System deps needed by opencv-python-headless
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+# CPU-only Torch inside the container by default (swap for a CUDA base image
+# + the cu121 index if you want GPU inference in Docker).
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/ ./src/
+COPY api/ ./api/
+COPY models/ ./models/
+
+EXPOSE 8000
+
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
